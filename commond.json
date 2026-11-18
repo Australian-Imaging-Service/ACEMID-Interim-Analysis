@@ -1,0 +1,53 @@
+{
+  "name": "ACEMID Interim Analysis",
+  "label": "ACEMID Interim Analysis",
+  "description": "Run the ACEMID interim analysis pipeline",
+  "version": "1.0.0",
+  "schema-version": "1.0",
+  "image": "ghcr.io/australian-imaging-service/acemid-interim-analysis:latest",
+
+  "info-url": "https://github.com/Australian-Imaging-Service/ACEMID-Interim-Analysis",
+
+  "type": "docker",
+
+  "mounts": [
+    {
+      "name": "input-data",
+      "writable": false,
+      "path": "/input"
+    },
+    {
+      "name": "output-data",
+      "writable": true,
+      "path": "/output"
+    }
+  ],
+
+  "inputs": [
+    {
+      "name": "project",
+      "label": "XNAT Project",
+      "description": "Project containing ACEMID data",
+      "type": "Project",
+      "required": true
+    }
+  ],
+
+  "outputs": [
+    {
+      "name": "results",
+      "mount": "output-data",
+      "path": "/output"
+    }
+  ],
+
+  "command-line": "python3 texture_avatar.py --input /input --output /output",
+
+  "xnat": [
+    {
+      "name": "project",
+      "type": "Project",
+      "mount": "input-data"
+    }
+  ]
+}
