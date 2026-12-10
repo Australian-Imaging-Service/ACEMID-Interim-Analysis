@@ -1,0 +1,70 @@
+Please analyse the GitHub repository:
+ 
+https://github.com/Australian-Imaging-Service/acemid-interim-Analysis
+ 
+My goal is to refactor this project into a reproducible Pydra workflow that can eventually be integrated into the Australian Imaging Service pipelines repository.
+ 
+Requirements:
+ 
+1. Review the entire codebase and identify:
+   - pipeline stages
+   - data inputs
+   - intermediate outputs
+   - final outputs
+   - external dependencies
+ 
+2. Produce an architecture document describing:
+   - current workflow
+   - proposed Pydra workflow
+   - task dependencies
+   - execution graph
+ 
+3. Refactor the project using the latest Pydra framework.
+ 
+4. Create separate Pydra tasks for each major processing step.
+ 
+Example structure:
+ 
+src/acemid_pipeline/
+├── tasks/
+│   ├── load_data.py
+│   ├── preprocess.py
+│   ├── inference.py
+│   ├── statistics.py
+│   └── report.py
+├── workflow.py
+└── cli.py
+ 
+5. For every task:
+   - use @pydra.mark.task
+   - provide type annotations
+   - make inputs and outputs explicit
+   - avoid hidden side effects
+ 
+6. Create a top-level workflow that:
+   - connects tasks using lazy outputs
+   - supports parallel execution where possible
+   - can be executed locally
+ 
+7. Preserve existing functionality and outputs.
+ 
+8. Generate:
+   - updated pyproject.toml
+   - unit tests
+   - example workflow execution script
+   - documentation for each task
+ 
+9. Produce all changes as Git commits grouped by feature:
+   - commit 1: project restructuring
+   - commit 2: task extraction
+   - commit 3: workflow implementation
+   - commit 4: tests
+   - commit 5: documentation
+ 
+10. Provide complete code for every modified file.
+ 
+Before generating code:
+- explain your understanding of the existing architecture
+- identify any areas unsuitable for Pydra
+- recommend whether tasks should run sequentially or in parallel
+- suggest improvements for future integration with XNAT and AIS pipelines.
